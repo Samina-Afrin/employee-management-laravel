@@ -14,6 +14,8 @@ class Employee extends Model
         'user_id',
         'employee_code',
         'name',
+        'father_name',
+        'mother_name',
         'department_id',
         'designation_id',
         'phone',
@@ -21,7 +23,11 @@ class Employee extends Model
         'photo',
         'gender',
         'date_of_birth',
+        'marital_status',
+        'blood_group',
         'address',
+        'present_address',
+        'permanent_address',
         'manager_id',
         'shift_id',
         'joining_date',
@@ -29,6 +35,11 @@ class Employee extends Model
         'status',
         'monthly_salary',
         'salary_type',
+    ];
+
+    protected $hidden = [
+        'nid_number',
+        'tin_number',
     ];
 
     protected $casts = [
@@ -69,6 +80,11 @@ class Employee extends Model
     public function designation()
     {
         return $this->belongsTo(Designation::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function manager()

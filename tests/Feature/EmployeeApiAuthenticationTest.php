@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Employee;
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -90,31 +91,19 @@ class EmployeeApiAuthenticationTest extends TestCase
             ->assertJsonPath('message', 'The provided credentials are incorrect.');
     }
 
-    public function test_login_rejects_an_employee_linked_to_a_missing_user(): void
+    public function test_employee_user_relationship_rejects_an_unknown_user(): void
     {
+        $this->expectException(QueryException::class);
         $this->createEmployee(null, 99999);
-
-        $this->postJson('/api/login', [
-            'identifier' => 'EMP-TEST-001',
-            'password' => 'correct-password',
-        ])->assertUnauthorized();
     }
 
-    public function test_login_rejects_users_with_ambiguous_employee_mappings(): void
+    public function test_user_can_be_linked_to_only_one_employee(): void
     {
         $user = $this->createUser();
         $this->createEmployee($user, null, 'EMP-TEST-001');
+
+        $this->expectException(QueryException::class);
         $this->createEmployee($user, null, 'EMP-TEST-002');
-
-        $this->postJson('/api/login', [
-            'identifier' => $user->email,
-            'password' => 'correct-password',
-        ])->assertUnauthorized();
-
-        $this->postJson('/api/login', [
-            'identifier' => 'EMP-TEST-001',
-            'password' => 'correct-password',
-        ])->assertUnauthorized();
     }
 
     public function test_logout_invalidates_the_authenticated_session(): void
