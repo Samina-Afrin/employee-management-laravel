@@ -7,7 +7,9 @@ use App\Http\Controllers\Api\MyAttendanceController;
 use App\Http\Controllers\Api\MyDepartmentController;
 use App\Http\Controllers\Api\MyDesignationController;
 use App\Http\Controllers\Api\MyLeaveController;
+use App\Http\Controllers\Api\MyLoanController;
 use App\Http\Controllers\Api\MyPayrollController;
+use App\Http\Controllers\Api\MyTrainingController;
 use App\Http\Controllers\Api\MyProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -28,6 +30,24 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/my-leaves', [MyLeaveController::class, 'store']);
     Route::get('/my-leaves/{leave}', [MyLeaveController::class, 'show'])
         ->whereNumber('leave');
+    Route::get('/loans/capabilities', [MyLoanController::class, 'capabilities']);
+    Route::get('/my-loans', [MyLoanController::class, 'index']);
+    Route::post('/my-loans', [MyLoanController::class, 'store']);
+    Route::get('/my-loans/{loan}', [MyLoanController::class, 'show'])
+        ->whereNumber('loan');
+    Route::post('/my-loans/{loan}/approve', [MyLoanController::class, 'approve'])
+        ->whereNumber('loan');
+    Route::post('/my-loans/{loan}/reject', [MyLoanController::class, 'reject'])
+        ->whereNumber('loan');
+    Route::get('/trainings/capabilities', [MyTrainingController::class, 'capabilities']);
+    Route::get('/my-trainings', [MyTrainingController::class, 'index']);
+    Route::post('/my-trainings', [MyTrainingController::class, 'store']);
+    Route::get('/my-trainings/{training}', [MyTrainingController::class, 'show'])
+        ->whereNumber('training');
+    Route::put('/my-trainings/{training}', [MyTrainingController::class, 'update'])
+        ->whereNumber('training');
+    Route::delete('/my-trainings/{training}', [MyTrainingController::class, 'destroy'])
+        ->whereNumber('training');
     Route::get('/my-payrolls', [MyPayrollController::class, 'index']);
     Route::get('/my-payrolls/{payroll}', [MyPayrollController::class, 'show'])
         ->whereNumber('payroll');

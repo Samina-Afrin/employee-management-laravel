@@ -16,6 +16,8 @@ class AttendancePermissionSeeder extends Seeder
             'attendance.create',
             'attendance.update',
             'employee.list',
+            'loan.manage',
+            'training.manage',
         ] as $permission) {
             Permission::findOrCreate($permission, 'web');
         }
